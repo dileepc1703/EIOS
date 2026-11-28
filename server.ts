@@ -3,7 +3,6 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { createServer as createViteServer } from 'vite';
 import { GoogleGenAI, Type } from '@google/genai';
 import {
   authorizeMutationRole,
@@ -2677,7 +2676,13 @@ ${groundedContext}
   const PORT = cliPort || Number(process.env.PORT) || 3000;
   const HOST = cliHost || '0.0.0.0';
 
-  if (process.env.NODE_ENV !== 'production') {
+  const distPath = path.resolve(__dirname, 'dist');
+  const isProduction =
+    process.env.NODE_ENV === 'production' ||
+    (path.extname(__filename) === '.js' && fs.existsSync(path.join(distPath, 'index.html')));
+
+  if (!isProduction) {
+    const { createServer: createViteServer } = await import('vite');
     let viteMiddleware: express.RequestHandler | null = null;
     const viteReadyPromise = createViteServer({
       server: {
@@ -2706,7 +2711,6 @@ ${groundedContext}
       }
     });
   } else {
-    const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));
