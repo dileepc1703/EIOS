@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --eios-surface: #ffffff;
+    --eios-canvas: #f8fafc;
+    --eios-ink: #0f172a;
+    --eios-muted: #475569;
+    --eios-accent: #1d4ed8;
+    --eios-border: #e2e8f0;
+  }
+
+  .dark {
+    --eios-surface: #0f172a;
+    --eios-canvas: #020617;
+    --eios-ink: #f8fafc;
+    --eios-muted: #94a3b8;
+    --eios-accent: #60a5fa;
+    --eios-border: #1e293b;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: var(--eios-canvas);
+    color: var(--eios-ink);
+  }
+
+  .font-serif-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.eios-tricolour-rule {
+  height: 2px;
+  background: linear-gradient(90deg, #d97706 0%, #d97706 33.33%, #e2e8f0 33.33%, #e2e8f0 66.66%, #15803d 66.66%, #15803d 100%);
+}

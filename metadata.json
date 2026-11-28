@@ -1,0 +1,6 @@
+{
+  "name": "EIOS India — National Election Intelligence OS",
+  "description": "Always-connected national multi-election intelligence operating system tracing statutory ECI/SEC records, booth crosswalks, social media leads, and ground reality with full provenance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

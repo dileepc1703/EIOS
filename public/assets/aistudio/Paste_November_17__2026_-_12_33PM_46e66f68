@@ -1,0 +1,1533 @@
+# EIOS — MASTER PRODUCT DESIGN AND IMPLEMENTATION DIRECTIVE
+## National Electoral Encyclopedia, Political Personalities Archive, Historical Knowledge Platform & Live Intelligence Interface
+
+### YOUR MISSION
+
+Upgrade the existing EIOS application into a premium, national-scale political and electoral knowledge platform.
+
+The interface should combine the depth and navigability of Wikipedia, the historical richness of a national archive, the analytical power of a professional intelligence platform, the usability of a modern research database and the live information experience of a high-quality news terminal.
+
+However, do not copy Wikipedia's limitations.
+
+EIOS must provide:
+- Deeper historical information.
+- Better structured constituency profiles.
+- Richer candidate and politician archives.
+- Verified election datasets.
+- Booth-level records where available.
+- Historical maps and photographs.
+- Current political developments.
+- Regional and demographic research.
+- Public opinion and sentiment evidence.
+- Interactive timelines.
+- Source-level citations.
+- Connected knowledge across people, places, parties, elections and events.
+
+The result should feel like an established international research institution, not a generic AI-generated dashboard.
+
+---
+
+# PART 1 — DESIGN LANGUAGE AND PRODUCT IDENTITY
+
+## 1.1 Visual direction
+
+Create a premium institutional intelligence interface.
+
+Design references:
+- Wikipedia: accessible encyclopedia structure and internal knowledge linking.
+- Bloomberg Terminal: information density and analytical navigation.
+- Reuters: news credibility and clean information presentation.
+- Financial Times: editorial hierarchy and typography.
+- Google Earth: geographic exploration.
+- National Archives: historical document presentation.
+- Modern research databases: filtering, search and evidence traceability.
+
+Do not directly copy proprietary interfaces.
+
+### Colour system
+
+Use:
+- Deep navy / graphite for primary navigation.
+- Off-white backgrounds for research pages.
+- Slate grey for secondary information.
+- Restrained blue as the primary interaction colour.
+- Green for verified or positive status only when contextually justified.
+- Amber for pending or incomplete evidence.
+- Red for genuine errors, disputes or warnings.
+
+Avoid excessive party colours, political campaign aesthetics, aggressive gradients and decorative animations.
+
+### Typography
+
+Use a professional, readable typography system.
+
+Prioritise:
+- Excellent readability.
+- Dense but organised information.
+- Clear heading hierarchy.
+- Indian-language text support.
+- Proper Devanagari rendering.
+- Consistent date, number and percentage formatting.
+
+### Layout
+
+Build a consistent application shell:
+
+LEFT SIDEBAR:
+- Main navigation.
+- Expandable modules.
+- Favourite pages.
+- Recently viewed.
+- Saved research.
+
+TOP BAR:
+- Global search.
+- State selector.
+- Election selector.
+- Date and data-as-of indicator.
+- Notification centre.
+- Research workspace.
+- User and permissions.
+
+MAIN CONTENT:
+- Breadcrumbs.
+- Page title.
+- Short contextual summary.
+- Main information.
+- Data and visualisations.
+- Historical context.
+- Related pages.
+- Source references.
+
+RIGHT SIDEBAR WHERE APPROPRIATE:
+- Key facts.
+- Quick navigation.
+- Related personalities.
+- Related constituencies.
+- Recent updates.
+- Sources and verification status.
+
+Do not overcrowd the screen. Make dense information expandable and searchable.
+
+---
+
+# PART 2 — MASTER NAVIGATION AND TABS
+
+Create the following top-level navigation.
+
+## TAB 1: NATIONAL COMMAND CENTRE
+
+Purpose: A complete overview of India's electoral and political knowledge system.
+
+Include:
+
+1. National election calendar.
+2. Upcoming elections and by-elections.
+3. Recently completed elections.
+4. National political developments.
+5. State-wise updates.
+6. Important constituency developments.
+7. New candidate affidavits.
+8. New official election documents.
+9. Latest verified election results.
+10. Major public policy developments.
+11. New historical documents added.
+12. New photographs and archival material.
+13. National source health.
+14. Data coverage and quality.
+15. Pending verification queue.
+16. Current research activity.
+17. Major changes detected.
+
+Provide interactive filters:
+- State.
+- UT.
+- Election type.
+- Date.
+- Political party.
+- District.
+- Constituency.
+- Information category.
+
+Every statistic must be linked to its underlying records.
+
+## TAB 2: INDIA ELECTORAL ATLAS
+
+Create an interactive map of India.
+
+Allow users to explore:
+
+- All States.
+- All Union Territories.
+- Districts.
+- Lok Sabha constituencies.
+- Assembly constituencies.
+- Parliamentary segments.
+- Polling stations where verified coordinates exist.
+- Municipal and local-body jurisdictions where available.
+
+Map functions:
+- Zoom.
+- Pan.
+- Search.
+- Click-to-open.
+- Historical boundary selection.
+- Election-year comparison.
+- Constituency overlays.
+- District overlays.
+- Booth locations.
+- Source and data coverage overlays.
+- Export permitted map data.
+
+Clicking a State must open its State Intelligence page.
+
+Clicking a district must open its District Intelligence page.
+
+Clicking a Lok Sabha constituency must open its dedicated Lok Sabha page.
+
+Clicking an Assembly constituency must open its dedicated Assembly page.
+
+Clicking a polling station must open its booth record.
+
+Never display invented geographical boundaries or polling-station coordinates.
+
+## TAB 3: STATES AND UNION TERRITORIES
+
+Create an encyclopedia-style page for every State and UT.
+
+Each State page must contain:
+
+A. State overview
+- Name and administrative identity.
+- Capital.
+- Formation history.
+- Historical boundaries.
+- Districts.
+- Official languages.
+- Geography.
+- Population indicators.
+- Urbanisation.
+- Economic overview.
+- Historical timeline.
+
+B. Electoral structure
+- Lok Sabha seats.
+- Assembly seats.
+- Reserved constituencies.
+- Electoral history.
+- Previous elections.
+- By-elections.
+- Upcoming election dates.
+- State Election Commission information.
+- Chief Electoral Officer information.
+
+C. Political history
+- Major historical developments.
+- Governments and chief ministers.
+- Legislative developments.
+- Party formation and political movements.
+- Major electoral turning points.
+- Alliance history.
+- Important political events.
+
+D. Regional intelligence
+- Regional classifications.
+- Economic differences.
+- Historical movements.
+- Regional development indicators.
+- Local issues.
+- Demographic research.
+
+E. Current situation
+- Current government.
+- Officially documented policy developments.
+- Recent political developments.
+- Published surveys.
+- Public discourse evidence.
+- Current election-related updates.
+
+F. Historical and multimedia archive
+- Photographs.
+- Historical maps.
+- Books.
+- Government documents.
+- Newspaper archives.
+- Videos and speeches.
+- Research publications.
+
+G. Related pages
+- Districts.
+- Constituencies.
+- Politicians.
+- Parties.
+- Historical events.
+- Local issues.
+
+All information must be linked to sources and reference dates.
+
+## TAB 4: DISTRICT ENCYCLOPEDIA
+
+Every district gets its own dedicated page.
+
+Structure:
+
+1. District overview.
+2. Historical formation.
+3. Former names.
+4. Administrative changes.
+5. Geography and maps.
+6. Population and demographic sources.
+7. Language and cultural history.
+8. Economy and employment.
+9. Agriculture and industry.
+10. Education and health.
+11. Infrastructure.
+12. Important historical events.
+13. Local governance.
+14. Lok Sabha constituency mapping.
+15. Assembly constituency mapping.
+16. Electoral history.
+17. Important politicians.
+18. Major local issues.
+19. Current developments.
+20. Historical photographs.
+21. Books and research.
+22. Official records.
+23. Related news and public statements.
+
+Allow district-to-constituency navigation.
+
+Historical districts must not be confused with present-day districts.
+
+---
+
+# PART 3 — LOK SABHA CONSTITUENCY ENCYCLOPEDIA
+
+## 3.1 One permanent page for every Lok Sabha constituency
+
+Create an individual page for every Lok Sabha constituency in India.
+
+Each page should be an in-depth encyclopedia and intelligence dossier.
+
+Example URL architecture:
+
+/india/lok-sabha/uttar-pradesh/bijnor
+
+The actual slug must be generated from the verified jurisdiction registry.
+
+### Constituency page layout
+
+HEADER:
+- Constituency name.
+- State.
+- Parliamentary constituency number.
+- Reservation status.
+- Historical boundary version.
+- Current representative, where verified.
+- Last election.
+- Next scheduled election, when officially known.
+- Data-as-of date.
+- Source verification status.
+
+Below the header, create these tabs.
+
+### TAB A — OVERVIEW
+
+Display:
+
+- Constituency introduction.
+- Historical significance.
+- Geographic location.
+- Districts covered.
+- Assembly segments.
+- Population and demographic indicators with source years.
+- Urban/rural composition.
+- Important towns.
+- Economic characteristics.
+- Major public infrastructure.
+- Historical background.
+- Key developments.
+- Quick election summary.
+
+Include a short editorial-style introduction and a detailed expandable article.
+
+### TAB B — COMPLETE HISTORY
+
+Create a deep historical narrative.
+
+Research:
+
+- Constituency creation.
+- Original formation.
+- Delimitation changes.
+- Changes in reserved status.
+- Historical geographical identity.
+- Major electoral turning points.
+- Important political personalities.
+- Historical party competition.
+- Major local movements.
+- Major public events.
+- Changes in economy and settlement.
+- Historical issues.
+- Significant court or administrative decisions.
+
+Provide a timeline with year, event, description, sources and photographs where available.
+
+Include an election-by-election historical table.
+
+### TAB C — ELECTION RESULTS
+
+Display every available historical election.
+
+Table fields:
+
+- Election year.
+- Candidate.
+- Party.
+- Votes.
+- Vote share.
+- Winning margin.
+- Runner-up.
+- Turnout.
+- Electors.
+- NOTA where applicable.
+- Source.
+- Verification status.
+
+Functions:
+- Sort.
+- Search.
+- Filter.
+- Compare elections.
+- Download authorised datasets.
+- View original source.
+- View candidate profiles.
+
+Create interactive charts for:
+- Candidate vote share.
+- Party vote share.
+- Turnout.
+- Victory margin.
+- Historical election comparisons.
+
+Never assume that party vote shares are directly comparable across alliance changes or changed boundaries without explaining the limitations.
+
+### TAB D — ASSEMBLY SEGMENTS
+
+Show all Assembly constituencies forming the parliamentary constituency.
+
+Each Assembly segment should have:
+- Name and verified number.
+- District.
+- Reservation status.
+- Historical identity.
+- Current representative.
+- Latest available election result.
+- Historical result table.
+- Turnout information.
+- Booth coverage.
+- Local issues.
+- Related politicians.
+
+Each entry must open its full Assembly page.
+
+### TAB E — BOOTH INTELLIGENCE
+
+Create an advanced polling-station explorer.
+
+Features:
+- Search by booth number.
+- Search by polling station name.
+- Search by locality.
+- Filter by election year.
+- Filter by Assembly constituency.
+- Compare historical polling stations.
+- View available turnout data.
+- View Form 20 records.
+- View electoral-roll metadata.
+- View polling-station changes.
+- View booth identity crosswalk.
+- View historical geographical information.
+
+Each booth record must include:
+- Polling station ID.
+- Original booth number.
+- Name.
+- Address.
+- Assembly constituency.
+- Election year.
+- Electors.
+- Available turnout.
+- Candidate results where officially published.
+- Historical identity.
+- Crosswalk status.
+- Source documents.
+- Verification status.
+
+Clearly distinguish unavailable records from zero values.
+
+Do not present community-wise voting at a booth unless a legitimate, reliable, published aggregate dataset actually supports the exact claim. Do not infer it from election results.
+
+### TAB F — DEMOGRAPHIC AND SOCIAL RESEARCH
+
+Provide sourced research on:
+
+- Population.
+- Scheduled Caste and Scheduled Tribe statistics.
+- Published religion-wise statistics.
+- Languages.
+- Rural/urban composition.
+- Age and gender indicators.
+- Education.
+- Employment.
+- Occupation.
+- Migration.
+- Agriculture.
+- Housing and infrastructure.
+- Regional social history.
+- Academic community studies.
+- Historical demographic changes.
+
+Every data point must show:
+- Source.
+- Year.
+- Geographic resolution.
+- Whether official, survey-based or estimated.
+- Methodology.
+- Confidence.
+- Limitations.
+
+Do not convert district-level statistics into constituency or booth-level statistics without a documented statistical method.
+
+### TAB G — REGIONAL AND LOCAL ISSUES
+
+Display documented local issues and developments.
+
+Issue categories:
+- Agriculture.
+- Employment.
+- Roads.
+- Railways.
+- Water.
+- Electricity.
+- Education.
+- Health.
+- Pollution.
+- Industry.
+- Land.
+- Floods and droughts.
+- Urban development.
+- Public services.
+- Law and order.
+- Welfare.
+- Environment.
+
+Each issue page should contain:
+- Issue description.
+- Exact geographical coverage.
+- Historical timeline.
+- Responsible institution.
+- Official records.
+- Budget and expenditure.
+- Progress and delivery data.
+- News and public statements.
+- Conflicting claims.
+- Current status.
+- Source quality.
+
+### TAB H — CURRENT TRENDS AND PUBLIC DISCOURSE
+
+Create a live-updating research interface.
+
+Show:
+- Recent official developments.
+- Important local news.
+- Public policy announcements.
+- Published opinion polls.
+- Public surveys.
+- Local public statements.
+- Demonstrations and civic movements.
+- Publicly documented grievances.
+- Social-media discourse trends where legally accessible.
+- Issue frequency and historical changes.
+
+Distinguish:
+- Verified development.
+- Media-reported event.
+- Official statement.
+- Survey finding.
+- Public discourse.
+- Unverified claim.
+
+Sentiment analysis must describe its sample, period, language, source platform and limitations.
+
+Do not call social-media activity representative of the electorate.
+
+### TAB I — POLITICAL PERSONALITIES
+
+Show all relevant, verified public political figures connected to the constituency:
+
+- Current and former MPs.
+- Major candidates.
+- Former elected representatives.
+- Important public office holders.
+- Documented regional political leaders.
+- Significant historical personalities.
+
+Every person links to a dedicated personality archive.
+
+### TAB J — MAPS AND GEOGRAPHY
+
+Include:
+- Current boundary.
+- Historical boundaries.
+- Assembly segments.
+- District relationships.
+- Verified polling-station map.
+- Major towns.
+- Rivers and geographical features.
+- Transport infrastructure.
+- Historical map archive.
+
+Historical map versions must have dates and sources.
+
+### TAB K — PHOTOGRAPHS AND ARCHIVE
+
+A visual archive of:
+- Historical election photographs.
+- Constituency landmarks.
+- Historical leaders.
+- Public events.
+- Historical maps.
+- Official documents.
+- Public speeches.
+- Local development photographs.
+- Archival newspaper material.
+
+Every image must have a caption, source, date if known, rights status and verification status.
+
+### TAB L — NEWS AND DOCUMENTS
+
+Show:
+- Official ECI publications.
+- CEO and DEO documents.
+- Government releases.
+- Assembly and parliamentary records.
+- Local news.
+- Historical newspaper references.
+- Books.
+- Academic research.
+- Public court records.
+- Important official correspondence where lawfully accessible.
+
+### TAB M — ANALYTICS AND SCENARIOS
+
+Provide:
+- Historical election comparisons.
+- Turnout comparisons.
+- Margin analysis.
+- Party and candidate history.
+- Regional indicator comparisons.
+- Survey methodology comparison.
+- Conditional scenarios.
+- Uncertainty and sensitivity.
+
+No unsupported election predictions.
+
+### TAB N — SOURCES AND COVERAGE
+
+Show every source used to build the constituency page.
+
+Display:
+- Source title.
+- Publisher.
+- Original link.
+- Publication date.
+- Retrieval date.
+- Data period.
+- Pages and citations.
+- Verification status.
+- Missing records.
+- Conflicting records.
+- Last updated date.
+
+This must be a real source registry, not a decorative list.
+
+---
+
+# PART 4 — ASSEMBLY CONSTITUENCY ENCYCLOPEDIA
+
+Create a separate permanent page for every Assembly constituency.
+
+Example:
+
+/india/assembly/uttar-pradesh/bijnor
+
+Do not merely duplicate the Lok Sabha page with a different title.
+
+Each Assembly page must contain:
+
+1. Overview.
+2. Formation and delimitation history.
+3. Historical narrative.
+4. Election-by-election results.
+5. Candidate history.
+6. Party history.
+7. Booth master.
+8. Historical booth crosswalk.
+9. Form 20 datasets.
+10. Available turnout records.
+11. Electoral-roll revision metadata.
+12. Demographic evidence.
+13. Regional history.
+14. Local issues.
+15. Infrastructure and public projects.
+16. Candidate public records.
+17. Current political developments.
+18. Public discourse and published surveys.
+19. Historical maps.
+20. Photographs and multimedia.
+21. Books and academic research.
+22. News archive.
+23. Court and official records.
+24. Scenario analysis.
+25. Source coverage and gaps.
+
+Include an expandable historical narrative similar to a well-researched encyclopedia article.
+
+Each Assembly page must also link to its parent Lok Sabha constituency and district.
+
+---
+
+# PART 5 — NATIONAL POLITICAL PERSONALITIES ENCYCLOPEDIA
+
+## 5.1 This must be a major independent section
+
+Create a separate top-level navigation item:
+
+POLITICAL PERSONALITIES
+
+It should become one of the most comprehensive sections of EIOS.
+
+Create a permanent, searchable public-record archive for major national, state and regional political personalities.
+
+Include:
+- Presidents and former Presidents.
+- Vice-Presidents.
+- Prime Ministers and former Prime Ministers.
+- Union ministers.
+- Chief ministers and former chief ministers.
+- Governors where relevant to public institutional history.
+- MPs.
+- MLAs.
+- Major party leaders.
+- Former political leaders.
+- Parliamentary and Assembly speakers.
+- Political movement leaders.
+- Historically important public figures.
+- Candidates and elected representatives.
+- Important political thinkers and historians.
+
+Build a separate page for each person.
+
+Do not make popularity or political importance dependent only on social-media followers.
+
+## 5.2 Individual personality page
+
+Example URL:
+
+/personalities/person-name
+
+### HEADER
+
+- Full verified name.
+- Verified public photograph.
+- Known public designation.
+- State or national association.
+- Party affiliation with dates.
+- Current public office, if verified.
+- Birth and death details where reliably documented.
+- Data-as-of date.
+
+### TAB A — BIOGRAPHY
+
+Create a deep, chronological biography.
+
+Research:
+- Early life.
+- Place of origin.
+- Education.
+- Professional background.
+- Entry into public life.
+- Early political activity.
+- Major political milestones.
+- Public offices.
+- Leadership roles.
+- Historical significance.
+- Retirement or later public life.
+- Death and legacy, where applicable.
+
+Use reputable biographies, autobiographies, public records, interviews, academic histories and official biographies.
+
+Do not invent private details.
+
+### TAB B — COMPLETE CAREER TIMELINE
+
+Create an interactive timeline.
+
+Show:
+- Year.
+- Position.
+- Constituency.
+- Election contested.
+- Election result.
+- Party affiliation.
+- Major public event.
+- Important policy role.
+- Significant speech.
+- Leadership transition.
+- Historical milestone.
+
+Allow users to filter by election, party, office and time period.
+
+### TAB C — ELECTION HISTORY
+
+Show every documented election contested.
+
+Include:
+- Constituency.
+- Election year.
+- Election type.
+- Party.
+- Votes.
+- Vote share.
+- Result.
+- Margin.
+- Runner-up.
+- Source.
+
+Link every election to its constituency page and original results.
+
+### TAB D — PARTY AND ALLIANCE HISTORY
+
+Display:
+- Party affiliation timeline.
+- Party changes.
+- Leadership roles.
+- Alliance participation.
+- Publicly documented political splits.
+- Official announcements.
+- Relevant historical context.
+
+Do not infer party affiliation from rumours.
+
+### TAB E — PUBLIC RECORD AND DECLARATIONS
+
+Include:
+- Candidate affidavits.
+- Declared education.
+- Declared profession.
+- Declared assets and liabilities.
+- Declared criminal cases.
+- Publicly documented judgments.
+- Parliamentary or Assembly records.
+- Public disclosures.
+
+Display dates and legal status accurately.
+
+### TAB F — PARLIAMENTARY / LEGISLATIVE PERFORMANCE
+
+Where official records are available:
+- Questions.
+- Debates.
+- Bills introduced.
+- Committee membership.
+- Attendance.
+- Parliamentary interventions.
+- Legislative contributions.
+- Publicly documented constituency-related interventions.
+
+Show data coverage and missing years.
+
+### TAB G — SPEECHES AND PUBLIC STATEMENTS
+
+Create a searchable archive of:
+- Speeches.
+- Interviews.
+- Press conferences.
+- Parliamentary statements.
+- Public letters.
+- Manifesto contributions.
+- Policy announcements.
+- Public debates.
+
+For each item:
+- Date.
+- Venue.
+- Original source.
+- Transcript.
+- Language.
+- Video/audio link.
+- Context.
+- Verification.
+
+### TAB H — POLICY AND GOVERNANCE RECORD
+
+Present documented:
+- Ministerial responsibilities.
+- Government programmes.
+- Policy decisions.
+- Official announcements.
+- Public expenditure records.
+- Audit findings.
+- Administrative outcomes.
+- Publicly documented controversies.
+
+Separate a person's own statements from independently verified outcomes.
+
+### TAB I — CONTROVERSIES AND PUBLIC DISPUTES
+
+This page must be legally careful and neutral.
+
+Include only relevant, reliably sourced public information.
+
+For each matter:
+- Exact claim.
+- Original source.
+- Date.
+- Nature of allegation or dispute.
+- Official response.
+- Court or administrative status.
+- Later developments.
+- Correction or retraction.
+
+Never present an unproven allegation as fact.
+
+### TAB J — BOOKS, ARTICLES AND RESEARCH
+
+Include:
+- Published books.
+- Autobiographies.
+- Biographies.
+- Academic research.
+- Interviews.
+- Historical articles.
+- Newspaper archives.
+- Documentaries.
+- Public records.
+
+Display bibliographic information and links.
+
+### TAB K — PHOTOGRAPHS AND VIDEOS
+
+Build a chronological media archive.
+
+Include:
+- Official portraits.
+- Historical photographs.
+- Public appearances.
+- Election-related events.
+- Speeches.
+- Interviews.
+- Documentaries.
+- Archival material.
+
+Do not use AI-generated images as historical photographs.
+
+### TAB L — ASSOCIATED PEOPLE AND EVENTS
+
+Show verified public connections:
+- Political colleagues.
+- Party leadership.
+- Public offices.
+- Election opponents.
+- Documented alliances.
+- Historical movements.
+- Major events.
+
+Relationships must be source-backed, dated and clearly described.
+
+### TAB M — SOURCES AND VERIFICATION
+
+Display all sources, citations, verification status, missing information and corrections.
+
+The personality page should be a comprehensive public-record archive, not a fan page or political attack page.
+
+---
+
+# PART 6 — PARTY AND ALLIANCE ENCYCLOPEDIA
+
+Create a separate top-level section:
+
+PARTIES & ALLIANCES
+
+Each party must have its own permanent page.
+
+Include:
+- Official name.
+- Abbreviations.
+- Election symbol.
+- Registration and recognition status.
+- Formation history.
+- Founders.
+- Leadership timeline.
+- Manifestos.
+- Historical alliances.
+- Electoral performance.
+- State-wise presence.
+- Legislative representation.
+- Party splits.
+- Mergers.
+- Publicly documented ideological positions.
+- Official publications.
+- Historical photographs.
+- News archive.
+- Source register.
+
+Alliance pages must show composition by election cycle, state, date and official evidence.
+
+Never assume a historical alliance remains active.
+
+---
+
+# PART 7 — HISTORICAL EVENTS AND POLITICAL HISTORY ENCYCLOPEDIA
+
+Create another independent section:
+
+HISTORY & EVENTS
+
+Research and document:
+- Major national political events.
+- State-level political developments.
+- Historical elections.
+- Constitutional developments.
+- Major political movements.
+- Government formation and collapse.
+- Emergency and constitutional history.
+- Delimitation.
+- Major legislative reforms.
+- Important judicial decisions.
+- Social and regional movements.
+- Historical protests.
+- Political party formation and splits.
+- Significant public policy changes.
+
+Every event gets its own permanent page.
+
+Event page structure:
+1. Summary.
+2. Date and location.
+3. Historical background.
+4. Timeline.
+5. People involved.
+6. Institutions involved.
+7. Official documents.
+8. Contemporary news coverage.
+9. Historical photographs.
+10. Books and academic analysis.
+11. Different historical interpretations.
+12. Later consequences.
+13. Source register.
+
+Preserve competing historical interpretations rather than forcing one simplistic narrative.
+
+---
+
+# PART 8 — ADVANCED GLOBAL SEARCH
+
+## 8.1 Create one universal search engine
+
+The search bar must be a primary feature, visible throughout the platform.
+
+Allow searches across:
+- Constituencies.
+- Polling stations.
+- Districts.
+- States.
+- Candidates.
+- Politicians.
+- Political parties.
+- Alliances.
+- Elections.
+- Historical events.
+- Documents.
+- Books.
+- Photographs.
+- Speeches.
+- News.
+- Local issues.
+- Policies.
+- Historical maps.
+
+### Search behaviour
+
+Support:
+- Exact search.
+- Partial search.
+- Spelling corrections.
+- Aliases.
+- Transliteration.
+- Hindi-English mixed queries.
+- Regional languages.
+- Historical names.
+- Abbreviations.
+- Alternative spellings.
+
+Examples:
+
+"Bijnor election history"
+
+"UP 2017 Bijnor result"
+
+"Who contested from this constituency in 1996?"
+
+"Polling station changes between 2017 and 2022"
+
+"Former chief ministers of Maharashtra"
+
+"Historical photographs of Indian Parliament"
+
+"Candidate affidavit for a particular election"
+
+"District-wise election reports"
+
+"Major political movements in Bihar"
+
+### Search result design
+
+Categorise results:
+
+- Constituencies.
+- Politicians.
+- Elections.
+- Parties.
+- Documents.
+- Books.
+- Photographs.
+- News.
+- Historical events.
+
+Every result must open a real, populated page or a clearly labelled record.
+
+Add filters:
+- Date range.
+- State.
+- Election type.
+- Person.
+- Party.
+- Source type.
+- Verification status.
+- Language.
+
+Add "Did you mean?" and related searches.
+
+Do not fabricate results when no matching database record exists.
+
+## 8.2 Research Assistant
+
+Create a separate research assistant interface.
+
+Users should be able to ask:
+
+- Give me the complete history of a constituency.
+- Compare two election cycles.
+- Show all available historical candidates.
+- Find missing booth records.
+- Explain why two sources disagree.
+- Show the documented history of a politician.
+- Find official demographic data.
+- List all available research on a local issue.
+- Show the source of a statistic.
+
+The assistant must answer using EIOS records and citations first.
+
+Clearly identify when it uses outside research or general knowledge.
+
+Every answer must link to the underlying documents and pages.
+
+---
+
+# PART 9 — CURRENT TRENDS AND LIVE INTELLIGENCE
+
+Create a separate top-level module:
+
+CURRENT INTELLIGENCE
+
+Subsections:
+
+1. National developments.
+2. State developments.
+3. District developments.
+4. Constituency developments.
+5. Election announcements.
+6. Candidate announcements.
+7. Official affidavits.
+8. Party announcements.
+9. Government decisions.
+10. Court and legal developments.
+11. Public policy.
+12. Public opinion polls.
+13. Public discourse.
+14. Local issues.
+15. Major speeches and interviews.
+16. Official corrections.
+17. Breaking developments.
+
+Allow users to filter by State, district, constituency, party, date and issue.
+
+Each news item must have:
+- Headline.
+- Original publisher.
+- Author, if available.
+- Publication time.
+- Event date.
+- Geography.
+- Original URL.
+- Evidence status.
+- Related people.
+- Related constituencies.
+- Related election.
+- Related documents.
+- Correction history.
+
+Do not treat an old article as a current development simply because it was newly discovered.
+
+---
+
+# PART 10 — DATABASE AND PAGE COMPLETENESS
+
+THIS IS A CRITICAL IMPLEMENTATION REQUIREMENT.
+
+A beautifully designed page with no real information is not a completed page.
+
+For every navigation item and every page, create a database-backed content model.
+
+Every page must have:
+
+1. Verified identity.
+2. Page-specific content schema.
+3. Related entity relationships.
+4. Historical records.
+5. Available datasets.
+6. Source citations.
+7. Media references.
+8. Data freshness.
+9. Coverage status.
+10. Functional navigation.
+11. Search indexing.
+12. Error and empty-state handling.
+
+### Universal page states
+
+Every page must show one of these states:
+
+- VERIFIED DATA AVAILABLE.
+- PARTIALLY COMPLETE.
+- HISTORICAL DATA AVAILABLE.
+- CURRENT DATA PENDING.
+- UNDER VERIFICATION.
+- SOURCE CONFLICT.
+- OFFICIAL DATA NOT PUBLISHED.
+- NOT ACCESSIBLE.
+- NO RECORD FOUND AFTER DOCUMENTED SEARCH.
+- NOT APPLICABLE.
+
+Do not show empty cards with invented statistics.
+
+If a dataset is incomplete, show what exists and precisely what is missing.
+
+### No dead links
+
+Implement automated link and route checking.
+
+Test:
+- Sidebar navigation.
+- Tabs.
+- Breadcrumbs.
+- Related-page links.
+- Search results.
+- Filters.
+- Sorting.
+- Pagination.
+- Charts.
+- Map clicks.
+- Document links.
+- Photo viewers.
+- Download buttons.
+- Export functions.
+- Saved pages.
+- Browser refresh.
+- Deep links.
+- Back and forward navigation.
+
+Every interactive element must work.
+
+A control that is not implemented must not look active.
+
+---
+
+# PART 11 — CONTENT MANAGEMENT SYSTEM
+
+Create a robust CMS for authorised administrators and researchers.
+
+Allow:
+- Creating records.
+- Editing records.
+- Importing datasets.
+- Adding documents.
+- Uploading photographs.
+- Reviewing OCR.
+- Correcting extracted text.
+- Linking people and constituencies.
+- Updating source records.
+- Verifying claims.
+- Publishing pages.
+- Managing translations.
+- Archiving old versions.
+- Reviewing corrections.
+
+Use roles:
+
+- Viewer.
+- Researcher.
+- Senior Researcher.
+- Verifier.
+- Editor.
+- Publisher.
+- Administrator.
+- Auditor.
+
+Every important edit must have an audit record.
+
+---
+
+# PART 12 — DATABASE POPULATION AND IMPORT PIPELINE
+
+Create a dedicated data import centre.
+
+Support:
+- CSV.
+- XLSX.
+- JSON.
+- PDF.
+- DOCX.
+- HTML.
+- Official API connectors.
+- Permitted public web sources.
+
+Every import must include:
+- Dataset title.
+- Source.
+- Date.
+- Geography.
+- Election cycle.
+- File hash.
+- Import status.
+- Validation results.
+- Duplicate checks.
+- Rejected records.
+- Warnings.
+- Human review.
+- Publication status.
+
+Do not insert unverified imported records directly into public pages.
+
+Build reusable import templates for:
+- Election results.
+- Candidates.
+- Polling stations.
+- Form 20.
+- Turnout.
+- Demographic indicators.
+- Affidavits.
+- Constituency boundaries.
+- News.
+- Historical documents.
+
+---
+
+# PART 13 — PERFORMANCE AND USER EXPERIENCE
+
+The platform must support large-scale information without becoming slow or difficult to navigate.
+
+Requirements:
+- Server-side pagination.
+- Database indexing.
+- Search indexing.
+- Lazy-loaded media.
+- Caching.
+- Responsive tables.
+- Virtualised long lists.
+- Background data loading.
+- Optimised map rendering.
+- Search suggestions.
+- Saved filters.
+- Saved research workspaces.
+- Shareable page URLs.
+- Browser history support.
+- Accessibility.
+- Mobile compatibility.
+
+Provide an advanced desktop experience as the primary research interface.
+
+Mobile should support search, reading, alerts and quick access to key information.
+
+---
+
+# PART 14 — AUTOMATED UI AND DATA QUALITY TESTING
+
+Create an automated acceptance-test suite.
+
+Test every route and every tab.
+
+For every page type, test:
+
+- Page loads.
+- Correct entity is displayed.
+- Correct historical identity.
+- Database connection works.
+- Information is populated where available.
+- Empty states are accurate.
+- Source links work.
+- Internal links work.
+- Filters work.
+- Search works.
+- Charts use correct datasets.
+- Tables show correct columns.
+- Pagination works.
+- Historical views work.
+- Mobile layout works.
+- Permissions work.
+- Errors are logged.
+
+Create a national page coverage report.
+
+It must show:
+- Total expected constituency pages.
+- Created pages.
+- Verified pages.
+- Partially populated pages.
+- Pages without sufficient sources.
+- Pages with broken links.
+- Pages awaiting data imports.
+- Pages under review.
+
+A route existing does not mean its content is complete.
+
+---
+
+# PART 15 — FINAL DESIGN QUALITY
+
+The finished application must have:
+
+- A polished national command centre.
+- Beautiful and informative State pages.
+- Rich district pages.
+- Comprehensive Lok Sabha pages.
+- Comprehensive Assembly pages.
+- Detailed booth pages.
+- Dedicated personality archives.
+- Party and alliance encyclopedias.
+- Historical event pages.
+- A large multimedia archive.
+- A powerful universal search.
+- A real research assistant.
+- Current intelligence.
+- Historical comparison tools.
+- An operational CMS.
+- A connected national database.
+- Complete navigation.
+- Real content and citations.
+- Reliable empty and error states.
+
+Use consistent design components across the platform, but allow each page type to have the layout that best suits its information.
+
+---
+
+# PART 16 — EXECUTION INSTRUCTIONS
+
+Before coding:
+
+1. Inspect the entire existing application.
+2. Audit all existing routes.
+3. Audit all navigation.
+4. Audit database schemas.
+5. Audit data already collected.
+6. Identify incomplete pages.
+7. Identify fake or synthetic content.
+8. Identify dead links.
+9. Identify disconnected buttons.
+10. Identify missing source relationships.
+11. Identify duplicate components.
+12. Identify broken layouts.
+
+Produce an implementation gap report.
+
+Then work in the following order:
+
+PHASE A — DESIGN SYSTEM AND APPLICATION SHELL
+
+PHASE B — NATIONAL SEARCH AND ENTITY REGISTRY
+
+PHASE C — STATE AND DISTRICT ENCYCLOPEDIAS
+
+PHASE D — LOK SABHA CONSTITUENCY PAGES
+
+PHASE E — ASSEMBLY CONSTITUENCY PAGES
+
+PHASE F — BOOTH INTELLIGENCE
+
+PHASE G — POLITICAL PERSONALITIES ARCHIVE
+
+PHASE H — PARTIES AND ALLIANCES
+
+PHASE I — HISTORICAL EVENTS AND MULTIMEDIA
+
+PHASE J — CURRENT INTELLIGENCE
+
+PHASE K — RESEARCH ASSISTANT
+
+PHASE L — CMS AND DATA IMPORT
+
+PHASE M — AUTOMATED TESTING AND COMPLETENESS AUDIT
+
+Do not stop after generating the design.
+
+Implement real routes, real database connections, actual queries, functioning interactions and real source-backed content.
+
+Do not rebuild components unnecessarily if they already work.
+
+Do not replace real records with demo content.
+
+If external access, credentials, APIs or copyright permissions are missing, clearly record the limitation and continue with tasks that are possible.
+
+At the end of every implementation phase, provide:
+- Completed features.
+- Actual working routes.
+- Database tables created or modified.
+- Datasets populated.
+- Sources connected.
+- Tests passed.
+- Tests failed.
+- Missing information.
+- Remaining implementation work.
+
+# FINAL PRODUCT STANDARD
+
+EIOS must allow a researcher to start from India, open a State, move to a district, open a Lok Sabha constituency, move to its Assembly segments, inspect historical election results, investigate a polling station, open a candidate's profile, examine the relevant public records, read historical accounts, explore photographs, understand current developments and trace every important claim to its original source.
+
+The reverse must also work.
+
+A researcher should be able to open a politician's profile, follow their political career, inspect every documented election, visit the relevant constituencies, explore related historical events and find supporting records.
+
+Everything must be connected.
+
+Everything must be searchable.
+
+Everything must be historically versioned.
+
+Every link must work.
+
+Every conclusion must be auditable.
+
+**Build a national political encyclopedia and intelligence platform that preserves India's electoral memory while continuously documenting its present and carefully examining its future.**
