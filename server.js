@@ -1,37 +1,13 @@
-var __create = Object.create;
-var __defProp = Object.defineProperty;
-var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-var __getOwnPropNames = Object.getOwnPropertyNames;
-var __getProtoOf = Object.getPrototypeOf;
-var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __copyProps = (to, from, except, desc) => {
-  if (from && typeof from === "object" || typeof from === "function") {
-    for (let key of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key) && key !== except)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-  }
-  return to;
-};
-var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-  // If the importer is in node compatibility mode or this is not an ESM
-  // file that has been converted to a CommonJS file using a Babel-
-  // compatible transform (i.e. "__esModule" has not been set), then set
-  // "default" to the CommonJS "module.exports" for node compatibility.
-  isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
-  mod
-));
-
 // server.ts
-var import_config = require("dotenv/config");
-var import_express = __toESM(require("express"), 1);
-var import_node_fs = __toESM(require("node:fs"), 1);
-var import_path = __toESM(require("path"), 1);
-var import_url = require("url");
-var import_vite = require("vite");
-var import_genai = require("@google/genai");
+import "dotenv/config";
+import express from "express";
+import fs from "node:fs";
+import path from "path";
+import { fileURLToPath } from "url";
+import { GoogleGenAI, Type } from "@google/genai";
 
 // src/domain/serverSecurityGuards.ts
-var import_node_crypto = __toESM(require("node:crypto"), 1);
+import crypto from "node:crypto";
 var ROLE_PERMISSIONS = {
   OCR_CORRECTION: /* @__PURE__ */ new Set(["Verifier", "Publisher", "Admin", "Research Lead"]),
   TRACE_RECONCILE: /* @__PURE__ */ new Set(["Analyst", "Research Lead", "Verifier", "Publisher", "Admin"]),
@@ -70,7 +46,7 @@ function authorizeMutationRole(rawRole, action) {
 }
 function computeRealSha256(payload) {
   const serialized = typeof payload === "string" ? payload : JSON.stringify(payload);
-  const hex = import_node_crypto.default.createHash("sha256").update(serialized, "utf8").digest("hex");
+  const hex = crypto.createHash("sha256").update(serialized, "utf8").digest("hex");
   return `sha256:${hex}`;
 }
 function validatePromptInput(raw, options) {
@@ -15690,10 +15666,9 @@ var PLATFORM_ARCHITECTURE_BLUEPRINT = {
 };
 
 // server.ts
-var import_meta = {};
-var __filename = (0, import_url.fileURLToPath)(import_meta.url);
-var __dirname = import_path.default.dirname(__filename);
-var RUNTIME_STATE_FILE = import_path.default.resolve(__dirname, ".eios-runtime-state.json");
+var __filename = fileURLToPath(import.meta.url);
+var __dirname = path.dirname(__filename);
+var RUNTIME_STATE_FILE = path.resolve(__dirname, ".eios-runtime-state.json");
 var MAX_AUDIT_EVENTS = 500;
 var MAX_WHAT_CHANGED = 250;
 var MAX_NEWS_PIPELINE = 300;
@@ -15756,8 +15731,8 @@ var totalInternetScansCount = 1;
 var lastInternetScanTimestamp = (/* @__PURE__ */ new Date()).toISOString();
 function hydrateRuntimeSnapshot() {
   try {
-    if (!import_node_fs.default.existsSync(RUNTIME_STATE_FILE)) return;
-    const raw = import_node_fs.default.readFileSync(RUNTIME_STATE_FILE, "utf8");
+    if (!fs.existsSync(RUNTIME_STATE_FILE)) return;
+    const raw = fs.readFileSync(RUNTIME_STATE_FILE, "utf8");
     const parsed = JSON.parse(raw);
     if (parsed?.version !== 1) return;
     if (Array.isArray(parsed.traceItems) && parsed.traceItems.length > 0) {
@@ -15837,8 +15812,8 @@ function persistRuntimeSnapshot() {
       lastInternetScanTimestamp
     };
     const tmpPath = `${RUNTIME_STATE_FILE}.tmp`;
-    import_node_fs.default.writeFileSync(tmpPath, JSON.stringify(snapshot), "utf8");
-    import_node_fs.default.renameSync(tmpPath, RUNTIME_STATE_FILE);
+    fs.writeFileSync(tmpPath, JSON.stringify(snapshot), "utf8");
+    fs.renameSync(tmpPath, RUNTIME_STATE_FILE);
   } catch {
   }
 }
@@ -15848,7 +15823,7 @@ function getGeminiClient() {
   if (!apiKey || apiKey === "MY_GEMINI_API_KEY" || apiKey.trim() === "") {
     return null;
   }
-  return new import_genai.GoogleGenAI({
+  return new GoogleGenAI({
     apiKey,
     httpOptions: {
       headers: {
@@ -15973,9 +15948,9 @@ async function fetchLiveInternetRssItems(queryTopic) {
   }
 }
 async function startServer() {
-  const app = (0, import_express.default)();
+  const app = express();
   app.disable("x-powered-by");
-  app.use(import_express.default.json({ limit: "512kb" }));
+  app.use(express.json({ limit: "512kb" }));
   app.use((_req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -16446,29 +16421,29 @@ Audit the following input:
         config: {
           responseMimeType: "application/json",
           responseSchema: {
-            type: import_genai.Type.OBJECT,
+            type: Type.OBJECT,
             properties: {
               epistemicClassification: {
-                type: import_genai.Type.STRING,
+                type: Type.STRING,
                 description: "One of FACT, OBSERVATION, CORRELATION, ATTRIBUTED CLAIM, HYPOTHESIS, SCENARIO"
               },
               neutralBaselineSynthesis: {
-                type: import_genai.Type.STRING,
+                type: Type.STRING,
                 description: "Precise, neutral assessment separating proven statutory facts from unverified claims."
               },
               alternativeInterpretations: {
-                type: import_genai.Type.ARRAY,
-                items: { type: import_genai.Type.STRING },
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
                 description: "Strongest counter-hypotheses (e.g., alliance arithmetic, roll revision, booth dispersion)."
               },
               falsificationCriteria: {
-                type: import_genai.Type.ARRAY,
-                items: { type: import_genai.Type.STRING },
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
                 description: "Specific statutory documents (Form 20, SSR Format-8, CAG audit) that would falsify the claim."
               },
               requiredNextVerificationSteps: {
-                type: import_genai.Type.ARRAY,
-                items: { type: import_genai.Type.STRING },
+                type: Type.ARRAY,
+                items: { type: Type.STRING },
                 description: "Concrete next steps in the ECI -> CEO -> DEO -> RO verification hierarchy."
               }
             },
@@ -16932,41 +16907,41 @@ ${groundedContext}
         config: {
           responseMimeType: "application/json",
           responseSchema: {
-            type: import_genai.Type.OBJECT,
+            type: Type.OBJECT,
             properties: {
               directAnswer: {
-                type: import_genai.Type.STRING,
+                type: Type.STRING,
                 description: "Clear, structured, non-partisan direct answer grounded in EIOS records."
               },
               chronologicalExplanation: {
-                type: import_genai.Type.ARRAY,
+                type: Type.ARRAY,
                 items: {
-                  type: import_genai.Type.OBJECT,
+                  type: Type.OBJECT,
                   properties: {
-                    periodOrDate: { type: import_genai.Type.STRING },
-                    detail: { type: import_genai.Type.STRING }
+                    periodOrDate: { type: Type.STRING },
+                    detail: { type: Type.STRING }
                   },
                   required: ["periodOrDate", "detail"]
                 }
               },
               comparisonTable: {
-                type: import_genai.Type.OBJECT,
+                type: Type.OBJECT,
                 properties: {
-                  headers: { type: import_genai.Type.ARRAY, items: { type: import_genai.Type.STRING } },
+                  headers: { type: Type.ARRAY, items: { type: Type.STRING } },
                   rows: {
-                    type: import_genai.Type.ARRAY,
-                    items: { type: import_genai.Type.ARRAY, items: { type: import_genai.Type.STRING } }
+                    type: Type.ARRAY,
+                    items: { type: Type.ARRAY, items: { type: Type.STRING } }
                   }
                 },
                 required: ["headers", "rows"]
               },
               conflictingEvidence: {
-                type: import_genai.Type.ARRAY,
-                items: { type: import_genai.Type.STRING }
+                type: Type.ARRAY,
+                items: { type: Type.STRING }
               },
               informationGaps: {
-                type: import_genai.Type.ARRAY,
-                items: { type: import_genai.Type.STRING }
+                type: Type.ARRAY,
+                items: { type: Type.STRING }
               }
             },
             required: [
@@ -17785,9 +17760,12 @@ ${groundedContext}
   const cliHost = hostArgIdx !== -1 && process.argv[hostArgIdx + 1] ? process.argv[hostArgIdx + 1] : void 0;
   const PORT = cliPort || Number(process.env.PORT) || 3e3;
   const HOST = cliHost || "0.0.0.0";
-  if (process.env.NODE_ENV !== "production") {
+  const distPath = path.resolve(__dirname, "dist");
+  const isProduction = process.env.NODE_ENV === "production" || path.extname(__filename) === ".js" && fs.existsSync(path.join(distPath, "index.html"));
+  if (!isProduction) {
+    const { createServer: createViteServer } = await import("vite");
     let viteMiddleware = null;
-    const viteReadyPromise = (0, import_vite.createServer)({
+    const viteReadyPromise = createViteServer({
       server: {
         middlewareMode: true,
         port: PORT,
@@ -17813,10 +17791,9 @@ ${groundedContext}
       }
     });
   } else {
-    const distPath = import_path.default.resolve(__dirname, "dist");
-    app.use(import_express.default.static(distPath));
+    app.use(express.static(distPath));
     app.get("*", (_req, res) => {
-      res.sendFile(import_path.default.join(distPath, "index.html"));
+      res.sendFile(path.join(distPath, "index.html"));
     });
   }
   app.listen(PORT, HOST, () => {

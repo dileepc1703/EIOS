@@ -1932,6 +1932,28 @@ test('Multi-Faceted Politician Filter, Side-by-Side Candidate Comparison & Polic
   );
 });
 
+test('3-Cycle Constituency Vote Share Trendline Builder (#35): extracts latest 3 Lok Sabha cycles, winner context, and active party trajectories cleanly', async () => {
+  const { buildThreeCycleVoteShareTrend } = await import('./constituencyTrendline');
+  const { DEEP_CONSTITUENCY_ENCYCLOPEDIA } = await import('./eiosEncyclopediaData');
+
+  for (const constituency of DEEP_CONSTITUENCY_ENCYCLOPEDIA) {
+    const trend = buildThreeCycleVoteShareTrend(constituency, 3);
+    assert.equal(trend.points.length, 3);
+    assert.deepEqual(trend.cycleYears, [2014, 2019, 2024]);
+    assert.equal(trend.rangeLabel, '2014–2024');
+    assert.equal(trend.yAxisMax >= 50 && trend.yAxisMax <= 100, true);
+    assert.equal(trend.activeParties.length >= 3, true);
+    assert.equal(trend.points.every((pt) => pt.winnerName !== null && pt.marginVotes !== null), true);
+  }
+
+  // Varanasi must include INC (40.7% in 2024) and scale Y-axis above BJP's 63.6% peak
+  const varanasi = DEEP_CONSTITUENCY_ENCYCLOPEDIA.find((c) => c.id === 'PC-UP-77')!;
+  const varanasiTrend = buildThreeCycleVoteShareTrend(varanasi, 3);
+  assert.equal(varanasiTrend.activeParties.some((p) => p.key === 'INC'), true);
+  assert.equal(varanasiTrend.yAxisMax >= 70, true);
+  assert.equal(varanasiTrend.points[2].INC, 40.7);
+});
+
 
 
 

@@ -26,9 +26,20 @@ import {
   NationalConstituencyRecord,
 } from '../domain/nationalConstituencyRegistry';
 import {
+  ResponsiveContainer,
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+} from 'recharts';
+import {
   assessConstituencyDataQuality,
   findRegistryRecordForEncyclopedia,
 } from '../domain/constituencyDataQuality';
+import { buildThreeCycleVoteShareTrend } from '../domain/constituencyTrendline';
 import { ConstituencyDataQualityBadge } from './ConstituencyDataQualityBadge';
 
 interface LokSabhaEncyclopediaViewProps {
@@ -172,6 +183,11 @@ export const LokSabhaEncyclopediaView: React.FC<LokSabhaEncyclopediaViewProps> =
         activeRegistryRecord?.lastVerifiedDate ?? activeConstituency.dataAsOf.slice(0, 11),
     });
   }, [activeConstituency, activeRegistryRecord, completenessStatus]);
+
+  const threeCycleTrend = useMemo(
+    () => buildThreeCycleVoteShareTrend(activeConstituency, 3),
+    [activeConstituency]
+  );
 
   const linkedPersonalities = useMemo(() => {
     return POLITICAL_PERSONALITIES_ARCHIVE.filter(
@@ -672,114 +688,105 @@ export const LokSabhaEncyclopediaView: React.FC<LokSabhaEncyclopediaViewProps> =
                 </div>
               </div>
 
-              {/* Vote Share Trend Chart (4 Cols) */}
-              <div className="lg:col-span-4 bg-white border border-slate-300 p-5 flex flex-col justify-between">
+              {/* 3-Cycle Vote Share Trendline via Recharts (4 Cols) */}
+              <div
+                data-testid="three-cycle-vote-share-trendline"
+                data-cycles={threeCycleTrend.cycleYears.join(',')}
+                data-constituency-id={activeConstituency.id}
+                className="lg:col-span-4 bg-white border border-slate-300 p-5 flex flex-col justify-between"
+              >
                 <div>
                   <div className="flex items-center justify-between pb-2.5 border-b border-slate-200">
                     <h2 className="text-sm font-bold text-slate-900">
-                      Vote Share Trend (2004–2024)
+                      3-Cycle Vote Share Trend ({threeCycleTrend.rangeLabel})
                     </h2>
                     <span className="text-[11px] font-mono text-slate-500">ECI Valid Votes %</span>
                   </div>
 
-                  <div className="mt-3">
-                    <svg
-                      viewBox="0 0 300 165"
-                      className="w-full h-auto"
-                      role="img"
-                      aria-label="Multi-cycle vote share trend chart from 2004 to 2024"
-                    >
-                      {/* Horizontal Grid Lines */}
-                      {[10, 35, 60, 85, 110, 135].map((y, idx) => (
-                        <g key={y}>
-                          <line x1="32" y1={y} x2="285" y2={y} stroke="#e2e8f0" strokeWidth="1" />
-                          <text
-                            x="26"
-                            y={y + 3}
-                            textAnchor="end"
-                            fontSize="8.5"
-                            fontFamily="IBM Plex Mono, monospace"
-                            fill="#64748b"
-                          >
-                            {60 - idx * 12}%
-                          </text>
-                        </g>
-                      ))}
-                      {/* X-Axis Year Labels */}
-                      {activeConstituency.voteShareTrendSeries.map((pt, i) => {
-                        const x =
-                          45 +
-                          (i * 225) /
-                            Math.max(1, activeConstituency.voteShareTrendSeries.length - 1);
-                        return (
-                          <text
-                            key={pt.year}
-                            x={x}
-                            y="154"
-                            textAnchor="middle"
-                            fontSize="9"
-                            fontFamily="IBM Plex Mono, monospace"
-                            fill="#334155"
-                          >
-                            {pt.year}
-                          </text>
-                        );
-                      })}
-
-                      {/* BJP Series Line (#d97706) */}
-                      <polyline
-                        fill="none"
-                        stroke="#d97706"
-                        strokeWidth="2.2"
-                        points={activeConstituency.voteShareTrendSeries
-                          .map((pt, i) => {
-                            const x =
-                              45 +
-                              (i * 225) /
-                                Math.max(1, activeConstituency.voteShareTrendSeries.length - 1);
-                            const y = 135 - (pt.BJP / 60) * 125;
-                            return `${x},${y}`;
-                          })
-                          .join(' ')}
-                      />
-                      {/* SP Series Line (#dc2626) */}
-                      <polyline
-                        fill="none"
-                        stroke="#dc2626"
-                        strokeWidth="2.2"
-                        points={activeConstituency.voteShareTrendSeries
-                          .map((pt, i) => {
-                            const x =
-                              45 +
-                              (i * 225) /
-                                Math.max(1, activeConstituency.voteShareTrendSeries.length - 1);
-                            const y = 135 - (pt.SP / 60) * 125;
-                            return `${x},${y}`;
-                          })
-                          .join(' ')}
-                      />
-                      {/* BSP Series Line (#2563eb) */}
-                      <polyline
-                        fill="none"
-                        stroke="#2563eb"
-                        strokeWidth="2"
-                        points={activeConstituency.voteShareTrendSeries
-                          .map((pt, i) => {
-                            const x =
-                              45 +
-                              (i * 225) /
-                                Math.max(1, activeConstituency.voteShareTrendSeries.length - 1);
-                            const y = 135 - (pt.BSP / 60) * 125;
-                            return `${x},${y}`;
-                          })
-                          .join(' ')}
-                      />
-                    </svg>
+                  <div className="mt-3 h-[215px] w-full">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart
+                        data={threeCycleTrend.points}
+                        margin={{ top: 8, right: 12, left: -16, bottom: 4 }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                        <XAxis
+                          dataKey="cycleLabel"
+                          tick={{ fontSize: 11, fill: '#334155', fontFamily: 'IBM Plex Mono, monospace' }}
+                          axisLine={{ stroke: '#cbd5e1' }}
+                          tickLine={false}
+                        />
+                        <YAxis
+                          domain={[0, threeCycleTrend.yAxisMax]}
+                          tickFormatter={(val: number) => `${val}%`}
+                          tick={{ fontSize: 10, fill: '#64748b', fontFamily: 'IBM Plex Mono, monospace' }}
+                          axisLine={{ stroke: '#cbd5e1' }}
+                          tickLine={false}
+                        />
+                        <Tooltip
+                          content={({ active, payload, label }) => {
+                            if (!active || !payload || payload.length === 0) return null;
+                            const row = payload[0]?.payload as
+                              | (typeof threeCycleTrend.points)[number]
+                              | undefined;
+                            return (
+                              <div className="bg-white border border-slate-300 shadow-md p-2.5 text-[11px] font-mono space-y-1">
+                                <div className="font-bold text-slate-900 border-b border-slate-200 pb-1">
+                                  {activeConstituency.name} · LS {label}
+                                </div>
+                                {payload.map((entry) => (
+                                  <div
+                                    key={String(entry.dataKey)}
+                                    className="flex items-center justify-between gap-4"
+                                  >
+                                    <span className="text-slate-700 font-semibold">
+                                      {entry.name}
+                                    </span>
+                                    <span className="tabular-nums font-bold text-slate-900">
+                                      {Number(entry.value ?? 0).toFixed(1)}%
+                                    </span>
+                                  </div>
+                                ))}
+                                {row?.winnerName && (
+                                  <div className="pt-1 border-t border-slate-200 text-[10px] text-slate-600">
+                                    Winner: {row.winnerName} ({row.winnerParty})
+                                    {row.marginVotes !== null
+                                      ? ` · +${row.marginVotes.toLocaleString('en-IN')}`
+                                      : ''}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          }}
+                        />
+                        <Legend
+                          wrapperStyle={{
+                            fontSize: '10px',
+                            fontFamily: 'IBM Plex Mono, monospace',
+                            paddingTop: '4px',
+                          }}
+                        />
+                        {threeCycleTrend.activeParties.map((party) => (
+                          <Line
+                            key={party.key}
+                            type="monotone"
+                            dataKey={party.key}
+                            name={party.label}
+                            stroke={party.stroke}
+                            strokeWidth={party.dashed ? 1.8 : 2.3}
+                            strokeDasharray={party.dashed ? '4 3' : undefined}
+                            dot={{ r: 3.5, strokeWidth: 1.5, fill: '#ffffff' }}
+                            activeDot={{ r: 5 }}
+                            isAnimationActive={false}
+                          />
+                        ))}
+                      </LineChart>
+                    </ResponsiveContainer>
                   </div>
                 </div>
 
                 <div className="pt-2 border-t border-slate-200 flex items-center justify-between text-[11px] font-mono text-slate-600">
-                  <span>Legend: BJP (Amber) · SP (Red) · BSP (Blue)</span>
+                  <span>Cycles: {threeCycleTrend.cycleYears.join(' · ')}</span>
                   <span>0% = Alliance Seat-Share</span>
                 </div>
               </div>
@@ -1164,7 +1171,76 @@ export const LokSabhaEncyclopediaView: React.FC<LokSabhaEncyclopediaViewProps> =
 
               {/* Election Results Full View */}
               {activeSubTab === 'ELECTION_RESULTS' && (
-                <div className="overflow-x-auto">
+                <div className="space-y-5">
+                  <div
+                    data-testid="three-cycle-vote-share-trendline-full"
+                    className="p-4 bg-slate-50 border border-slate-200 space-y-3"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <div className="text-[11px] font-mono uppercase text-slate-500">
+                          3-Cycle Party Vote Share Trajectory ({threeCycleTrend.rangeLabel})
+                        </div>
+                        <h3 className="text-sm font-bold text-slate-900">
+                          {activeConstituency.name} — Recharts Multi-Cycle Vote Share Trendline
+                        </h3>
+                      </div>
+                      <span className="text-[11px] font-mono text-slate-600">
+                        Cycles: {threeCycleTrend.cycleYears.join(' · ')} · Source: ECI Form 21E
+                      </span>
+                    </div>
+                    <div className="h-[240px] w-full bg-white border border-slate-200 p-3">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <LineChart
+                          data={threeCycleTrend.points}
+                          margin={{ top: 10, right: 20, left: -10, bottom: 4 }}
+                        >
+                          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                          <XAxis
+                            dataKey="cycleLabel"
+                            tick={{ fontSize: 11, fill: '#334155', fontFamily: 'IBM Plex Mono, monospace' }}
+                            axisLine={{ stroke: '#cbd5e1' }}
+                            tickLine={false}
+                          />
+                          <YAxis
+                            domain={[0, threeCycleTrend.yAxisMax]}
+                            tickFormatter={(val: number) => `${val}%`}
+                            tick={{ fontSize: 10, fill: '#64748b', fontFamily: 'IBM Plex Mono, monospace' }}
+                            axisLine={{ stroke: '#cbd5e1' }}
+                            tickLine={false}
+                          />
+                          <Tooltip
+                            formatter={(value: unknown, name: unknown) => [
+                              `${Number(value ?? 0).toFixed(1)}%`,
+                              String(name ?? ''),
+                            ]}
+                          />
+                          <Legend
+                            wrapperStyle={{
+                              fontSize: '11px',
+                              fontFamily: 'IBM Plex Mono, monospace',
+                            }}
+                          />
+                          {threeCycleTrend.activeParties.map((party) => (
+                            <Line
+                              key={party.key}
+                              type="monotone"
+                              dataKey={party.key}
+                              name={party.label}
+                              stroke={party.stroke}
+                              strokeWidth={party.dashed ? 1.8 : 2.5}
+                              strokeDasharray={party.dashed ? '4 3' : undefined}
+                              dot={{ r: 4, strokeWidth: 1.5, fill: '#ffffff' }}
+                              activeDot={{ r: 6 }}
+                              isAnimationActive={false}
+                            />
+                          ))}
+                        </LineChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+
+                  <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="border-b border-slate-300 font-mono text-slate-600 bg-slate-50">
@@ -1208,6 +1284,7 @@ export const LokSabhaEncyclopediaView: React.FC<LokSabhaEncyclopediaViewProps> =
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 </div>
               )}
 
